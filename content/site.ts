@@ -1,6 +1,8 @@
 // Text 1:1 from lawai.ch (header, footer, page titles).
 
 export const site = {
+  /** true = show the maintenance page instead of the website */
+  maintenance: true,
   url: "https://lawai.ch",
   titles: {
     home: "la wai | Pilates – Mind & Body Balance",

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Instrument_Serif } from "next/font/google";
 import { Cursor } from "@/components/cursor";
+import { Maintenance } from "@/components/maintenance";
 import { Preloader } from "@/components/preloader";
 import { Providers } from "@/components/providers";
 import { SiteFooter } from "@/components/site-footer";
@@ -46,15 +47,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const logo = getLogo("brand").src;
 
   return (
-    <html lang="de-CH" className={`${archivo.variable} ${instrument.variable}`} suppressHydrationWarning>
+    <html
+      lang="de-CH"
+      className={`${archivo.variable} ${instrument.variable}`}
+      suppressHydrationWarning
+    >
       <body>
-        <Providers>
-          <Preloader logo={logo} />
-          <Cursor />
-          <SiteHeader logo={logo} />
-          <main id="main">{children}</main>
-          <SiteFooter />
-        </Providers>
+        {site.maintenance ? (
+          <Maintenance logo={logo} />
+        ) : (
+          <Providers>
+            <Preloader logo={logo} />
+            <Cursor />
+            <SiteHeader logo={logo} />
+            <main id="main">{children}</main>
+            <SiteFooter />
+          </Providers>
+        )}
       </body>
     </html>
   );
