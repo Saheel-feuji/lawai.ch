@@ -13,10 +13,14 @@ export function Events() {
           <div className="flex gap-4 lg:gap-6">
             {logos.map((logo) => (
               <div
-                key={logo.src}
+                key={logo.label}
                 className="grid size-28 place-items-center rounded-full bg-cream p-6 transition-transform duration-700 ease-[var(--ease-expo)] hover:-rotate-6 lg:size-40 lg:p-8"
               >
-                <img src={logo.src} alt={logo.alt} className="max-h-full w-auto object-contain" />
+                {logo.src ? (
+                  <img src={logo.src} alt={logo.alt} className="max-h-full w-auto object-contain" />
+                ) : (
+                  <span className="text-center text-sm leading-tight text-ink lg:text-base">{logo.label}</span>
+                )}
               </div>
             ))}
           </div>

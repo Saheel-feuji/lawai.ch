@@ -3,11 +3,11 @@
 import { ArrowUpRight } from "@/components/icons";
 import { PreviewImage, useHoverPreview } from "@/components/hover-preview";
 import type { Course } from "@/content/courses";
-import type { ResolvedImage } from "@/content/images";
+import type { ResolvedImage, ResolvedLogo } from "@/content/images";
 
 type CourseListProps = {
   courses: Omit<Course, "logo" | "image">[];
-  logos: ResolvedImage[];
+  logos: ResolvedLogo[];
   images: ResolvedImage[];
   cta: string;
   ctaHref: string;
@@ -63,7 +63,11 @@ export function CourseList({ courses, logos, images, cta, ctaHref }: CourseListP
                   rel="noopener"
                   className="grid h-32 w-44 place-items-center rounded-2xl bg-white p-4 transition-transform duration-700 ease-[var(--ease-expo)] hover:scale-[1.04] lg:h-36 lg:w-52"
                 >
-                  <img src={logos[index].src} alt={logos[index].alt} className="max-h-full max-w-full object-contain" />
+                  {logos[index].src ? (
+                    <img src={logos[index].src} alt={logos[index].alt} className="max-h-full max-w-full object-contain" />
+                  ) : (
+                    <span className="text-center text-lg leading-tight text-ink">{logos[index].label}</span>
+                  )}
                 </a>
               </div>
             </div>

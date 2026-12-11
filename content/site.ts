@@ -2,7 +2,7 @@
 
 export const site = {
   /** true = show the maintenance page instead of the website */
-  maintenance: true,
+  maintenance: false,
   url: "https://lawai.ch",
   titles: {
     home: "la wai | Pilates – Mind & Body Balance",

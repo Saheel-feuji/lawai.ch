@@ -6,7 +6,7 @@ import { Preloader } from "@/components/preloader";
 import { Providers } from "@/components/providers";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { getImage, getLogo } from "@/content/images";
+import { getBrandLogo, getImage } from "@/content/images";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -44,7 +44,7 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const logo = getLogo("brand").src;
+  const logo = getBrandLogo();
 
   return (
     <html

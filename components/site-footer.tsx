@@ -1,10 +1,10 @@
-import { getLogo } from "@/content/images";
+import { getBrandLogo } from "@/content/images";
 import { site } from "@/content/site";
 import { InstagramIcon } from "./icons";
 import { Magnetic } from "./magnetic";
 
 export function SiteFooter() {
-  const logo = getLogo("brand");
+  const logo = getBrandLogo();
   const year = new Date().getFullYear();
 
   return (
@@ -12,7 +12,7 @@ export function SiteFooter() {
       <div className="container-x pt-[18vh] pb-8">
         <div className="grid gap-y-16 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-9">
-            <img src={logo.src} alt={logo.alt} className="size-20 rounded-full lg:size-24" />
+            <img src={logo} alt="la wai Pilates" className="size-20 rounded-full lg:size-24" />
             <p className="mt-14 max-w-[17ch] text-display">{site.footer.tagline}</p>
             <p className="mt-12 text-lead text-cream/70">
               <a href={site.phone.href} className="transition-colors duration-300 hover:text-rose">
