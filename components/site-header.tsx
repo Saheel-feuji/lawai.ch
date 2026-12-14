@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useEffect, useState } from "react";
 import type { SiteData } from "@/content/types";
 import { cn } from "@/lib/cn";
@@ -56,7 +56,7 @@ export function SiteHeader({ site, logo }: { site: SiteData; logo: string }) {
       >
         <div className="container-x flex h-24 items-center justify-between">
           <Link href="/" onClick={() => setOpen(false)} aria-label={`${BRAND_NAME} – Home`} className="block">
-            <motion.img
+            <m.img
               src={logo}
               alt={BRAND_NAME}
               data-tina-field={editable(site, "logo")}
@@ -96,7 +96,7 @@ export function SiteHeader({ site, logo }: { site: SiteData; logo: string }) {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             id="site-menu"
             className="fixed inset-0 z-[65] flex flex-col bg-ink text-cream"
             initial={{ clipPath: `circle(0% ${ORIGIN})` }}
@@ -108,7 +108,7 @@ export function SiteHeader({ site, logo }: { site: SiteData; logo: string }) {
               <ul>
                 {nav.map((item, index) => (
                   <li key={item.href} className="overflow-hidden">
-                    <motion.div
+                    <m.div
                       initial={{ y: "105%" }}
                       animate={{ y: "0%" }}
                       exit={{ y: "105%" }}
@@ -125,13 +125,13 @@ export function SiteHeader({ site, logo }: { site: SiteData; logo: string }) {
                           {item.label}
                         </span>
                       </Link>
-                    </motion.div>
+                    </m.div>
                   </li>
                 ))}
               </ul>
             </nav>
 
-            <motion.div
+            <m.div
               className="container-x flex items-center justify-between pb-10"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -149,8 +149,8 @@ export function SiteHeader({ site, logo }: { site: SiteData; logo: string }) {
                 <InstagramIcon className="size-5" />
               </a>
               )}
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

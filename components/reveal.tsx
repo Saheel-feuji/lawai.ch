@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useInView, useScroll, useTransform } from "motion/react";
+import { m, useInView, useScroll, useTransform } from "motion/react";
 import { Fragment, useRef, type ReactNode } from "react";
 import type { ResolvedImage } from "@/content/types";
 import { cn } from "@/lib/cn";
@@ -11,8 +11,8 @@ const easeExpo = [0.16, 1, 0.3, 1] as const;
 const easeQuart = [0.76, 0, 0.24, 1] as const;
 
 const motionTags = {
-  h1: motion.h1,
-  span: motion.span,
+  h1: m.h1,
+  span: m.span,
 } as const;
 
 /* ── Page titles: words slide up into place once the page has loaded ──── */
@@ -44,9 +44,9 @@ export function SplitText({ text, as = "h1", className, delay = 0 }: SplitTextPr
         {words.map((piece, index) => (
           <Fragment key={index}>
             <span className="-mt-[0.14em] -mb-[0.1em] inline-block overflow-hidden pt-[0.14em] pb-[0.1em] align-top">
-              <motion.span className="inline-block" variants={word}>
+              <m.span className="inline-block" variants={word}>
                 {piece}
-              </motion.span>
+              </m.span>
             </span>
             {index < words.length - 1 && " "}
           </Fragment>
@@ -60,7 +60,7 @@ export function SplitText({ text, as = "h1", className, delay = 0 }: SplitTextPr
 
 export function FadeUp({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   return (
-    <motion.div
+    <m.div
       className={className}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -68,7 +68,7 @@ export function FadeUp({ children, className, delay = 0 }: { children: ReactNode
       transition={{ duration: 0.9, ease: easeExpo, delay }}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -96,14 +96,14 @@ export function RevealImage({ image, field, sizes, className, parallax = 9, prio
 
   return (
     <div ref={ref} data-tina-field={field} className={cn("relative", className)}>
-      <motion.div
+      <m.div
         className="absolute inset-0 overflow-hidden bg-ink-2"
         initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
         animate={inView ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
         transition={{ duration: 1.25, ease: easeQuart }}
       >
         {image && (
-        <motion.div className="absolute inset-x-0 -inset-y-[14%]" style={{ y }}>
+        <m.div className="absolute inset-x-0 -inset-y-[14%]" style={{ y }}>
           <Image
             src={image.src}
             alt={image.alt}
@@ -113,9 +113,9 @@ export function RevealImage({ image, field, sizes, className, parallax = 9, prio
             className="photo-bw object-cover"
             style={image.position ? { objectPosition: image.position } : undefined}
           />
-        </motion.div>
+        </m.div>
         )}
-      </motion.div>
+      </m.div>
     </div>
   );
 }

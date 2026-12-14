@@ -123,9 +123,8 @@ body[data-theme="light"] {
 
 /* Huge expanded headlines: ÜBER MICH, WAS IST PILATES ?, KONTAKT */
 @utility text-mega {
-  /* Long German words wrap instead of running off small screens */
+  /* A word too long for the line (e.g. on a phone) breaks instead of running off screen */
   overflow-wrap: break-word;
-  hyphens: auto;
   font-family: var(--font-sans);
   font-stretch: 125%;
   font-variation-settings: "wdth" 125;
@@ -137,9 +136,8 @@ body[data-theme="light"] {
 
 /* Large serif statements */
 @utility text-display {
-  /* Long German words wrap instead of running off small screens */
+  /* A word too long for the line (e.g. on a phone) breaks instead of running off screen */
   overflow-wrap: break-word;
-  hyphens: auto;
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: clamp(2.35rem, 1.2rem + 4.4vw, 6.4rem);
@@ -149,9 +147,8 @@ body[data-theme="light"] {
 
 /* Big running text */
 @utility text-statement {
-  /* Long German words wrap instead of running off small screens */
+  /* A word too long for the line (e.g. on a phone) breaks instead of running off screen */
   overflow-wrap: break-word;
-  hyphens: auto;
   font-weight: 300;
   font-size: clamp(1.4rem, 0.9rem + 1.9vw, 2.75rem);
   line-height: 1.24;
@@ -166,9 +163,8 @@ body[data-theme="light"] {
 }
 
 @utility text-feature {
-  /* Long German words wrap instead of running off small screens */
+  /* A word too long for the line (e.g. on a phone) breaks instead of running off screen */
   overflow-wrap: break-word;
-  hyphens: auto;
   font-stretch: 125%;
   font-variation-settings: "wdth" 125;
   font-weight: 250;

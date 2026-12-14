@@ -3,7 +3,7 @@
 import Image from "next/image";
 import {
   animate,
-  motion,
+  m,
   useMotionTemplate,
   useMotionValue,
   useScroll,
@@ -63,9 +63,9 @@ export function Hero({ image, quote, imageField, quoteField }: HeroProps) {
       className="hero-track relative h-[250svh] bg-ink text-cream"
     >
       <div className="hero-stage sticky top-0 h-svh overflow-hidden">
-        <motion.div data-tina-field={imageField} className="hero-circle absolute inset-0 bg-ink-2" style={{ clipPath }}>
+        <m.div data-tina-field={imageField} className="hero-circle absolute inset-0 bg-ink-2" style={{ clipPath }}>
           {image && (
-          <motion.div className="absolute inset-0" style={{ scale: imageScale }}>
+          <m.div className="absolute inset-0" style={{ scale: imageScale }}>
             <Image
               src={image.src}
               alt={image.alt}
@@ -76,10 +76,10 @@ export function Hero({ image, quote, imageField, quoteField }: HeroProps) {
               className="photo-bw object-cover"
               style={image.position ? { objectPosition: image.position } : undefined}
             />
-          </motion.div>
+          </m.div>
           )}
-          <motion.div aria-hidden="true" className="absolute inset-0 bg-ink" style={{ opacity: shade }} />
-        </motion.div>
+          <m.div aria-hidden="true" className="absolute inset-0 bg-ink" style={{ opacity: shade }} />
+        </m.div>
 
         <div className="container-x relative z-10 flex h-full items-center justify-center">
           <h1
@@ -97,7 +97,7 @@ export function Hero({ image, quote, imageField, quoteField }: HeroProps) {
               {words.map((word, index) => (
                 <Fragment key={index}>
                   <span className="-mt-[0.12em] -mb-[0.1em] inline-block overflow-hidden pt-[0.12em] pb-[0.1em] align-top">
-                    <motion.span
+                    <m.span
                       className="inline-block"
                       initial={{ y: "115%" }}
                       animate={introDone ? { y: "0%" } : undefined}
@@ -106,7 +106,7 @@ export function Hero({ image, quote, imageField, quoteField }: HeroProps) {
                       <HeroWord progress={scrollYProgress} range={[start + index * step, start + (index + 1) * step]}>
                         {word}
                       </HeroWord>
-                    </motion.span>
+                    </m.span>
                   </span>
                   {index < words.length - 1 && " "}
                 </Fragment>
@@ -115,7 +115,7 @@ export function Hero({ image, quote, imageField, quoteField }: HeroProps) {
           </h1>
         </div>
 
-        <motion.div
+        <m.div
           aria-hidden="true"
           className="absolute bottom-8 left-1/2 h-16 w-px -translate-x-1/2 overflow-hidden bg-cream/20"
           initial={{ opacity: 0 }}
@@ -123,7 +123,7 @@ export function Hero({ image, quote, imageField, quoteField }: HeroProps) {
           transition={{ duration: 1, delay: 1.6 }}
         >
           <span className="scroll-hint absolute inset-0 block text-cream" />
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );
@@ -140,8 +140,8 @@ function HeroWord({
 }) {
   const opacity = useTransform(progress, range, [0.24, 1]);
   return (
-    <motion.span className="hero-word" style={{ opacity }}>
+    <m.span className="hero-word" style={{ opacity }}>
       {children}
-    </motion.span>
+    </m.span>
   );
 }

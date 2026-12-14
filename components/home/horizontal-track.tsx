@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useMotionValue, useScroll, useTransform } from "motion/react";
+import { m, useMotionValue, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef } from "react";
 import type { ResolvedImage } from "@/content/types";
 
@@ -48,7 +48,7 @@ export function HorizontalTrack({ items }: { items: Principle[] }) {
   return (
     <div ref={sectionRef} className="relative" style={{ height: "100svh" }}>
       <div className="sticky top-0 flex h-svh items-center overflow-hidden">
-        <motion.ol
+        <m.ol
           ref={trackRef}
           style={{ x }}
           className="flex gap-5 px-[clamp(20px,3.6vw,64px)] pt-10 lg:gap-8"
@@ -76,7 +76,7 @@ export function HorizontalTrack({ items }: { items: Principle[] }) {
                 <div className="min-w-0">
                   <h3
                     data-tina-field={item.titleField}
-                    className="font-wide text-lg leading-snug font-normal tracking-[-0.02em] break-words hyphens-auto lg:text-xl"
+                    className="font-wide text-lg leading-snug font-normal tracking-[-0.02em] break-words lg:text-xl"
                   >
                     {item.title}
                   </h3>
@@ -92,13 +92,13 @@ export function HorizontalTrack({ items }: { items: Principle[] }) {
               </div>
             </li>
           ))}
-        </motion.ol>
+        </m.ol>
 
         <div
           aria-hidden="true"
           className="absolute right-[clamp(20px,3.6vw,64px)] bottom-6 left-[clamp(20px,3.6vw,64px)] h-px bg-[var(--line)]"
         >
-          <motion.div className="h-full origin-left bg-rose" style={{ scaleX: scrollYProgress }} />
+          <m.div className="h-full origin-left bg-rose" style={{ scaleX: scrollYProgress }} />
         </div>
       </div>
     </div>

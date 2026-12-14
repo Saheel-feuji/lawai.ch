@@ -7,7 +7,7 @@ type Feature = { title: string; text: string; field?: string; titleField?: strin
 
 /** The characteristics as large rows: ink fills the row on hover, a photo follows the mouse. */
 export function FeatureList({ features, images }: { features: Feature[]; images: (ResolvedImage | null)[] }) {
-  const { active, setActive, onPointerMove, x, y } = useHoverPreview();
+  const { active, setActive, warm, onPointerMove, x, y } = useHoverPreview();
 
   return (
     <>
@@ -43,7 +43,7 @@ export function FeatureList({ features, images }: { features: Feature[]; images:
           </li>
         ))}
       </ul>
-      <PreviewImage images={images} active={active} x={x} y={y} />
+      <PreviewImage images={images} active={active} warm={warm} x={x} y={y} />
     </>
   );
 }

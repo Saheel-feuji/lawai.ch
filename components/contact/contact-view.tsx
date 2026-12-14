@@ -1,19 +1,21 @@
 "use client";
 
-import { useTina } from "tinacms/dist/react";
 import { FadeUp, SplitText } from "@/components/reveal";
-import { lines, resolvePhoto, type ContactQuery, type TinaProps } from "@/content/types";
+import { lines, resolvePhoto, type ContactData, type ContactQuery, type LiveContent } from "@/content/types";
 import { cn } from "@/lib/cn";
+import { Live } from "@/lib/live";
 import { editable } from "@/lib/tina";
 import { ContactForm } from "./contact-form";
 import { ContactVisual } from "./contact-visual";
 
-type ContactViewProps = TinaProps<ContactQuery> & { photoAlt: string; email: string };
+type Extra = { photoAlt: string; email: string };
 
-/** The Kontakt page. Inside the admin, useTina() feeds in the live values while typing. */
-export function ContactView({ photoAlt, email, ...props }: ContactViewProps) {
-  const { contact } = useTina(props).data;
-  const titleLines = lines(contact.titleLines);
+/** The Kontakt page. Inside the admin preview the content updates live while typing. */
+export function ContactView({ content, ...extra }: Extra & { content: LiveContent<ContactQuery> }) {
+  return <Live content={content}>{({ contact }) => <ContactPage contact={contact} {...extra} />}</Live>;
+}
+
+function ContactPage({ contact, photoAlt, email }: Extra & { contact: ContactData }) {  const titleLines = lines(contact.titleLines);
 
   return (
     <section data-section-theme="dark" className="relative grid min-h-svh bg-ink text-cream lg:grid-cols-2">

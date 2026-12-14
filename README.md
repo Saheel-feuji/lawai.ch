@@ -35,7 +35,15 @@ but then the admin's "save → site updates" needs a host that rebuilds from Git
 | Colours, type sizes, animations | `app/globals.css` |
 
 All of these are edited in the admin; there is no content hard-coded in the components.
-Photos live in `public/images/` (new uploads land there too).
+Photos live in `public/images/` (new uploads land there too). On every `dev` / `build`,
+`npm run images` (scripts/optimize-images.mjs) turns them into WebP files in 9 widths in `public/_img/`,
+and the pages load the size that fits each screen. Nothing to do by hand: just upload the original photo.
+
+## Speed
+
+- Photos: responsive WebP, cached for a year (file names change when a photo changes) – see `vercel.json`.
+- Tina's editing code only loads inside the admin preview, never for visitors (`lib/live.tsx`).
+- Fonts: only the Latin subset is bundled; animations use Motion's lightweight `LazyMotion` mode.
 
 ## Admin for the client (TinaCMS)
 

@@ -1,6 +1,6 @@
 import { HomeView } from "@/components/home/home-view";
-import { homeProps, photoAlt } from "@/content/load";
+import { homeContent, photoAlt } from "@/content/load";
 
 export default function HomePage() {
-  return <HomeView {...homeProps} photoAlt={photoAlt} />;
+  return <HomeView content={homeContent} photoAlt={photoAlt} />;
 }

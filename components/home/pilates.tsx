@@ -13,7 +13,7 @@ export function WhatIsPilates({ pilates, photoAlt }: { pilates: NonNullable<Home
       <div className="container-x">
         {pilates.title && (
           <FadeUp>
-            <h2 data-tina-field={editable(pilates, "title")} className="max-w-[12ch] text-mega">
+            <h2 data-tina-field={editable(pilates, "title")} className="max-w-[9ch] text-mega">
               {pilates.title}
             </h2>
           </FadeUp>

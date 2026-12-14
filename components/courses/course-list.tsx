@@ -25,7 +25,7 @@ type CourseListProps = {
 };
 
 export function CourseList({ courses, cta, ctaField, ctaHref }: CourseListProps) {
-  const { active, setActive, onPointerMove, x, y } = useHoverPreview();
+  const { active, setActive, warm, onPointerMove, x, y } = useHoverPreview();
 
   return (
     <>
@@ -93,7 +93,13 @@ export function CourseList({ courses, cta, ctaField, ctaHref }: CourseListProps)
                       className="grid h-32 w-44 place-items-center rounded-2xl bg-white p-4 transition-transform duration-700 ease-[var(--ease-expo)] hover:scale-[1.04] lg:h-36 lg:w-52"
                     >
                       {course.logo.src ? (
-                        <img src={course.logo.src} alt={course.logo.alt} className="max-h-full max-w-full object-contain" />
+                        <img
+                          src={course.logo.src}
+                          alt={course.logo.alt}
+                          loading="lazy"
+                          decoding="async"
+                          className="max-h-full max-w-full object-contain"
+                        />
                       ) : (
                         <span className="text-center text-lg leading-tight break-words text-ink">{course.logo.label}</span>
                       )}
@@ -105,7 +111,7 @@ export function CourseList({ courses, cta, ctaField, ctaHref }: CourseListProps)
           );
         })}
       </div>
-      <PreviewImage images={courses.map((course) => course.image)} active={active} x={x} y={y} />
+      <PreviewImage images={courses.map((course) => course.image)} active={active} warm={warm} x={x} y={y} />
     </>
   );
 }

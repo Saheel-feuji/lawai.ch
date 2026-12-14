@@ -1,17 +1,20 @@
 "use client";
 
-import { useTina } from "tinacms/dist/react";
-import { compact, resolvePhoto, type CoursesQuery, type TinaProps } from "@/content/types";
+import { compact, resolvePhoto, type CoursesData, type CoursesQuery, type LiveContent } from "@/content/types";
+import { optimizedSrc } from "@/lib/image-loader";
+import { Live } from "@/lib/live";
 import { editable } from "@/lib/tina";
 import { CourseList } from "./course-list";
 import { CoursesHero } from "./courses-hero";
 
-type CoursesViewProps = TinaProps<CoursesQuery> & { photoAlt: string; email: string };
+type Extra = { photoAlt: string; email: string };
 
-/** The Kurse page. Inside the admin, useTina() feeds in the live values while typing. */
-export function CoursesView({ photoAlt, email, ...props }: CoursesViewProps) {
-  const { courses: page } = useTina(props).data;
-  const courses = compact(page.courses);
+/** The Kurse page. Inside the admin preview the content updates live while typing. */
+export function CoursesView({ content, ...extra }: Extra & { content: LiveContent<CoursesQuery> }) {
+  return <Live content={content}>{({ courses }) => <CoursesPage page={courses} {...extra} />}</Live>;
+}
+
+function CoursesPage({ page, photoAlt, email }: Extra & { page: CoursesData }) {  const courses = compact(page.courses);
 
   return (
     <>
@@ -32,7 +35,7 @@ export function CoursesView({ photoAlt, email, ...props }: CoursesViewProps) {
               note: course.note ?? "",
               partnerUrl: course.partnerUrl ?? "",
               logo: {
-                src: course.partnerLogo || null,
+                src: course.partnerLogo ? (optimizedSrc(course.partnerLogo, 480) ?? course.partnerLogo) : null,
                 alt: course.partnerName || course.venue || "",
                 label: course.partnerName || course.venue || "",
               },

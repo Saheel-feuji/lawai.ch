@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { m, useMotionValue, useSpring } from "motion/react";
 import { useEffect, useState } from "react";
 
 type CursorState = "hidden" | "idle" | "active";
@@ -35,7 +35,7 @@ export function Cursor() {
   const size = state === "active" ? 76 : 10;
 
   return (
-    <motion.div
+    <m.div
       aria-hidden="true"
       className="pointer-events-none fixed top-0 left-0 z-[95] rounded-full bg-white mix-blend-difference"
       style={{ x: springX, y: springY, translateX: "-50%", translateY: "-50%" }}

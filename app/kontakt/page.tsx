@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ContactView } from "@/components/contact/contact-view";
-import { contactProps, photoAlt, site } from "@/content/load";
+import { contactContent, photoAlt, site } from "@/content/load";
 
 export const metadata: Metadata = {
   title: { absolute: site.seo?.contactTitle || "Kontakt – la wai | Pilates" },
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  return <ContactView {...contactProps} photoAlt={photoAlt} email={site.email ?? ""} />;
+  return <ContactView content={contactContent} photoAlt={photoAlt} email={site.email ?? ""} />;
 }

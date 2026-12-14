@@ -1,5 +1,6 @@
 import { RevealImage } from "@/components/reveal";
 import { compact, resolvePhoto, type HomeData } from "@/content/types";
+import { optimizedSrc } from "@/lib/image-loader";
 import { editable } from "@/lib/tina";
 
 export function Events({ events, photoAlt }: { events: NonNullable<HomeData["events"]>; photoAlt: string }) {
@@ -19,7 +20,13 @@ export function Events({ events, photoAlt }: { events: NonNullable<HomeData["eve
                   className="grid size-28 place-items-center rounded-full bg-cream p-6 transition-transform duration-700 ease-[var(--ease-expo)] hover:-rotate-6 lg:size-40 lg:p-8"
                 >
                   {partner.logo ? (
-                    <img src={partner.logo} alt={partner.name ?? ""} className="max-h-full w-auto object-contain" />
+                    <img
+                      src={optimizedSrc(partner.logo, 320) ?? partner.logo}
+                      alt={partner.name ?? ""}
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-full w-auto object-contain"
+                    />
                   ) : (
                     <span className="text-center text-sm leading-tight break-words text-ink lg:text-base">
                       {partner.name}

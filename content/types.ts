@@ -11,8 +11,8 @@ export type ContactData = ContactQuery["contact"];
 export type SiteData = SiteQuery["site"];
 export type { ContactQuery, CoursesQuery, HomeQuery, SiteQuery };
 
-/** What a page hands to Tina's useTina(): outside the admin it is just the data. */
-export type TinaProps<T> = { query: string; variables: { relativePath: string }; data: T };
+/** A page's content plus which admin document it comes from (for the live preview). */
+export type LiveContent<T> = { doc: "home" | "courses" | "contact" | "site"; data: T };
 
 export type Photo = { src?: string | null; focus?: string | null; alt?: string | null } | null | undefined;
 export type ResolvedImage = { src: string; alt: string; position?: string };

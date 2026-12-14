@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "motion/react";
+import { m, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { SplitText } from "@/components/reveal";
 import type { ResolvedImage } from "@/content/types";
@@ -25,7 +25,7 @@ export function CoursesHero({ image, title, imageField, titleField }: CoursesHer
       data-section-theme="dark"
       className="relative h-svh min-h-[620px] overflow-hidden bg-ink text-cream"
     >
-      <motion.div data-tina-field={imageField} className="absolute inset-0 bg-ink-2" style={{ y, scale }}>
+      <m.div data-tina-field={imageField} className="absolute inset-0 bg-ink-2" style={{ y, scale }}>
         {image && (
         <Image
           src={image.src}
@@ -38,7 +38,7 @@ export function CoursesHero({ image, title, imageField, titleField }: CoursesHer
           style={image.position ? { objectPosition: image.position } : undefined}
         />
         )}
-      </motion.div>
+      </m.div>
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/25" />
 
       <div data-tina-field={titleField} className="container-x relative flex h-full flex-col justify-end pb-[11vh]">

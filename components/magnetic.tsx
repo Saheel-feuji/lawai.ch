@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useSpring } from "motion/react";
+import { m, useSpring } from "motion/react";
 import { useRef, type PointerEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
@@ -31,7 +31,7 @@ export function Magnetic({
   };
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       className={cn("inline-block", className)}
       style={{ x, y }}
@@ -39,6 +39,6 @@ export function Magnetic({
       onPointerLeave={reset}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

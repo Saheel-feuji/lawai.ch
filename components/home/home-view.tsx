@@ -1,7 +1,7 @@
 "use client";
 
-import { useTina } from "tinacms/dist/react";
-import { resolvePhoto, type HomeQuery, type TinaProps } from "@/content/types";
+import { resolvePhoto, type HomeData, type HomeQuery, type LiveContent } from "@/content/types";
+import { Live } from "@/lib/live";
 import { editable } from "@/lib/tina";
 import { About } from "./about";
 import { ContactCta } from "./contact-cta";
@@ -10,10 +10,12 @@ import { Hero } from "./hero";
 import { WhatIsPilates } from "./pilates";
 import { Principles } from "./principles";
 
-/** The home page. Inside the admin, useTina() feeds in the live values while typing. */
-export function HomeView({ photoAlt, ...props }: TinaProps<HomeQuery> & { photoAlt: string }) {
-  const { home } = useTina(props).data;
+/** The home page. Inside the admin preview the content updates live while typing. */
+export function HomeView({ content, photoAlt }: { content: LiveContent<HomeQuery>; photoAlt: string }) {
+  return <Live content={content}>{({ home }) => <HomeSections home={home} photoAlt={photoAlt} />}</Live>;
+}
 
+function HomeSections({ home, photoAlt }: { home: HomeData; photoAlt: string }) {
   return (
     <>
       <Hero

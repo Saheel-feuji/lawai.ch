@@ -1,19 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Instrument_Serif } from "next/font/google";
 import { SiteShell } from "@/components/site-shell";
-import { DEFAULT_LOGO, SITE_URL, home, site, siteProps } from "@/content/load";
+import { DEFAULT_LOGO, SITE_URL, home, site, siteContent } from "@/content/load";
 import "./globals.css";
 
 // Fonts are bundled at build time and served from lawai.ch itself (no requests to Google).
+// Only the "latin" subset: it covers German incl. ä ö ü ß and typographic quotes/dashes.
 const archivo = Archivo({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   axes: ["wdth"],
   variable: "--font-archivo",
   display: "swap",
 });
 
 const instrument = Instrument_Serif({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
   variable: "--font-instrument",
@@ -48,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body>
-        <SiteShell {...siteProps} fallbackLogo={DEFAULT_LOGO}>
+        <SiteShell content={siteContent} fallbackLogo={DEFAULT_LOGO}>
           {children}
         </SiteShell>
       </body>

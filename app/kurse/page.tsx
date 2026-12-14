@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CoursesView } from "@/components/courses/courses-view";
-import { coursesProps, photoAlt, site } from "@/content/load";
+import { coursesContent, photoAlt, site } from "@/content/load";
 
 export const metadata: Metadata = {
   title: { absolute: site.seo?.coursesTitle || "Kurse – la wai | Pilates" },
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function CoursesPage() {
-  return <CoursesView {...coursesProps} photoAlt={photoAlt} email={site.email ?? ""} />;
+  return <CoursesView content={coursesContent} photoAlt={photoAlt} email={site.email ?? ""} />;
 }

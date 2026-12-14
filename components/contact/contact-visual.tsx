@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import type { ResolvedImage } from "@/content/types";
 import { useIntroDone } from "@/lib/intro";
 
@@ -11,13 +11,13 @@ export function ContactVisual({ image, field }: { image: ResolvedImage | null; f
 
   return (
     <div data-tina-field={field} className="relative h-[62svh] overflow-hidden lg:sticky lg:top-0 lg:h-svh lg:self-start">
-      <motion.div
+      <m.div
         className="absolute inset-0"
         initial={{ clipPath: "circle(0% at 50% 50%)" }}
         animate={introDone ? { clipPath: "circle(75% at 50% 50%)" } : undefined}
         transition={{ duration: 1.8, ease: [0.76, 0, 0.24, 1], delay: 0.15 }}
       >
-        <motion.div
+        <m.div
           className="absolute inset-0"
           initial={{ scale: 1.3 }}
           animate={introDone ? { scale: 1 } : undefined}
@@ -35,9 +35,9 @@ export function ContactVisual({ image, field }: { image: ResolvedImage | null; f
             style={image.position ? { objectPosition: image.position } : undefined}
           />
           )}
-        </motion.div>
+        </m.div>
         <div aria-hidden="true" className="absolute inset-0 bg-ink/20" />
-      </motion.div>
+      </m.div>
     </div>
   );
 }

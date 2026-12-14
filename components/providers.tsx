@@ -1,18 +1,24 @@
 "use client";
 
 import { ReactLenis, useLenis } from "lenis/react";
-import { MotionConfig } from "motion/react";
+import { domAnimation, LazyMotion, MotionConfig } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 
-/** Smooth scrolling (Lenis), reduced-motion support and per-section page colours. */
+/**
+ * Smooth scrolling (Lenis), reduced-motion support and per-section page colours.
+ * LazyMotion + `m.*` components load only the animation features the site uses
+ * (animate, exit, hover, in-view) instead of the whole motion library.
+ */
 export function Providers({ children }: { children: ReactNode }) {
   return (
     <ReactLenis root options={{ lerp: 0.085, smoothWheel: true, anchors: true, autoRaf: true }}>
-      <MotionConfig reducedMotion="user">
-        <RouteEffects />
-        {children}
-      </MotionConfig>
+      <LazyMotion features={domAnimation} strict>
+        <MotionConfig reducedMotion="user">
+          <RouteEffects />
+          {children}
+        </MotionConfig>
+      </LazyMotion>
     </ReactLenis>
   );
 }
