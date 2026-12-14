@@ -1,14 +1,19 @@
 {
   "hero": {
-    "quote": "Wenn du dich stärker, beweglicher und wohler in deinem Körper fühlen willst, dann ist Pilates der Schlüssel – Stärke beginnt in der Mitte",
+    "quote": "Hallo, this is a test message",
     "photo": {
       "src": "/images/hero.jpg",
-      "alt": "",
-      "focus": "50% 60%"
+      "focus": "50% 60%",
+      "alt": ""
     }
   },
   "about": {
     "title": "ÜBER MICH",
+    "photo": {
+      "src": "/images/ueber-mich.jpg",
+      "focus": "50% 30%",
+      "alt": "Sabrina"
+    },
     "greeting": "Hallo,",
     "paragraphs": [
       "Ich bin Sabrina – Bewegung und Körperbewusstsein begleiten mich schon mein ganzes Leben. Vor über sechs Jahren habe ich Pilates für mich entdeckt, und schnell wurde daraus mehr als nur ein Hobby. Pilates schenkt mir Ruhe, Kraft und Balance – den perfekten Ausgleich zum hektischen Alltag.",
@@ -16,30 +21,23 @@
       "Mit viel Herz und Begeisterung unterrichte ich heute Gruppenstunden, Einzeltrainings und biete auch Privatlektionen bei dir zu Hause oder im Büro an."
     ],
     "goal": "Mein Ziel ist es, dich auf deinem Weg zu mehr Achtsamkeit, innerer Stärke und Wohlbefinden zu begleiten – Schritt für Schritt, Atemzug für Atemzug.",
-    "closing": "Ich freue mich, dich auf dem Weg zu mehr Gesundheit und Wohlbefinden zu unterstützen.",
-    "photo": {
-      "src": "/images/ueber-mich.jpg",
-      "alt": "Sabrina",
-      "focus": "50% 30%"
-    }
+    "closing": "Ich freue mich, dich auf dem Weg zu mehr Gesundheit und Wohlbefinden zu unterstützen."
   },
   "events": {
     "partners": [
       {
-        "name": "White Wolves",
-        "logo": ""
+        "name": "White Wolves"
       },
       {
-        "name": "GC Zürich",
-        "logo": ""
+        "name": "GC Zürich"
       }
     ],
     "text": "Neben meinem regulären Unterricht bin ich auch für Events, Workshops und Spezialtrainings buchbar – zum Beispiel für Sportteams, Firmen oder Vereine .",
     "references": "So durfte ich bereits die U16 GC Frauenmannschaft sowie das Eishockeyteam White Wolves Wollerau mit einer gezielten Pilates-Einheit begleiten, um Körperbewusstsein, Beweglichkeit und Leistungsfähigkeit zu fördern.",
     "photo": {
       "src": "/images/events.jpg",
-      "alt": "",
-      "focus": "50% 40%"
+      "focus": "50% 40%",
+      "alt": ""
     }
   },
   "pilates": {
@@ -47,13 +45,13 @@
     "intro": "Pilates ist ein ganzheitliches Trainingskonzept, das auf die Kräftigung der Muskulatur, insbesondere der Tiefenmuskulatur, abzielt. Es wurde in den 1920er Jahren von Joseph Pilates entwickelt und verbindet Aspekte aus Yoga, Gymnastik und Tanz. Der Fokus liegt auf der Stärkung der Körpermitte, die oft als “Powerhouse” bezeichnet wird, also der Muskulatur rund um Bauch, Rücken und Beckenboden.",
     "smallPhoto": {
       "src": "/images/was-ist-pilates-detail.jpg",
-      "alt": "",
-      "focus": "50% 40%"
+      "focus": "50% 40%",
+      "alt": ""
     },
     "widePhoto": {
       "src": "/images/was-ist-pilates.jpg",
-      "alt": "",
-      "focus": "50% 60%"
+      "focus": "50% 60%",
+      "alt": ""
     },
     "featuresTitle": "Die wesentlichen Merkmale von Pilates sind:",
     "features": [
@@ -62,8 +60,8 @@
         "text": "Jede Bewegung wird bewusst und kontrolliert ausgeführt.",
         "photo": {
           "src": "/images/merkmal-1.jpg",
-          "alt": "",
-          "focus": ""
+          "focus": "",
+          "alt": ""
         }
       },
       {
@@ -71,8 +69,8 @@
         "text": "Die Atmung spielt eine zentrale Rolle und wird oft mit den Bewegungen synchronisiert.",
         "photo": {
           "src": "/images/merkmal-2.jpg",
-          "alt": "",
-          "focus": ""
+          "focus": "",
+          "alt": ""
         }
       },
       {
@@ -80,8 +78,8 @@
         "text": "Die Übungen konzentrieren sich auf das Stärken der Körpermitte.",
         "photo": {
           "src": "/images/merkmal-3.jpg",
-          "alt": "",
-          "focus": ""
+          "focus": "",
+          "alt": ""
         }
       },
       {
@@ -89,8 +87,8 @@
         "text": "Geist und Körper arbeiten in enger Verbindung, um die Bewegungen präzise auszuführen.",
         "photo": {
           "src": "/images/merkmal-4.jpg",
-          "alt": "",
-          "focus": ""
+          "focus": "",
+          "alt": ""
         }
       },
       {
@@ -98,8 +96,8 @@
         "text": "Die Bewegungen sollen fließend und ohne Unterbrechung ablaufen.",
         "photo": {
           "src": "/images/merkmal-5.jpg",
-          "alt": "",
-          "focus": ""
+          "focus": "",
+          "alt": ""
         }
       }
     ]
@@ -112,8 +110,8 @@
         "text": "Jede Bewegung wird bewusst und mit voller Aufmerksamkeit ausgeführt. Die geistige Fokussierung hilft, die Übungen präzise und kontrolliert zu gestalten.",
         "photo": {
           "src": "/images/prinzip-1.jpg",
-          "alt": "",
-          "focus": "50% 50%"
+          "focus": "50% 50%",
+          "alt": ""
         }
       },
       {
@@ -121,8 +119,8 @@
         "text": "Im Pilates steht die Stärkung des “Powerhouse” im Mittelpunkt, das die Muskeln rund um Bauch, Rücken und Beckenboden umfasst. Alle Bewegungen gehen von dieser Körpermitte aus.",
         "photo": {
           "src": "/images/prinzip-2.jpg",
-          "alt": "",
-          "focus": "50% 60%"
+          "focus": "50% 60%",
+          "alt": ""
         }
       },
       {
@@ -130,8 +128,8 @@
         "text": "Pilates-Übungen werden bewusst kontrolliert, um die Bewegungsqualität zu maximieren und Verletzungen zu vermeiden. Jede Bewegung sollte beherrscht und präzise sein.",
         "photo": {
           "src": "/images/prinzip-3.jpg",
-          "alt": "",
-          "focus": "50% 60%"
+          "focus": "50% 60%",
+          "alt": ""
         }
       },
       {
@@ -139,8 +137,8 @@
         "text": "Die Atmung ist ein wesentlicher Bestandteil von Pilates. Es wird betont, dass die Atmung tief und bewusst erfolgt, meist mit einer Einatmung durch die Nase und einer Ausatmung durch den Mund. Dies fördert die Sauerstoffzufuhr und die Kontrolle über den Körper.",
         "photo": {
           "src": "/images/prinzip-4.jpg",
-          "alt": "",
-          "focus": "50% 60%"
+          "focus": "50% 60%",
+          "alt": ""
         }
       },
       {
@@ -148,8 +146,8 @@
         "text": "Bewegungen sollten fließend und geschmeidig ausgeführt werden. Es geht darum, einen kontinuierlichen Bewegungsfluss zu erzeugen, ohne ruckartige Unterbrechungen.",
         "photo": {
           "src": "/images/prinzip-5.jpg",
-          "alt": "",
-          "focus": "50% 60%"
+          "focus": "50% 60%",
+          "alt": ""
         }
       },
       {
@@ -157,8 +155,8 @@
         "text": "Jede Bewegung hat einen klaren Zweck und wird mit großer Genauigkeit durchgeführt. Anstatt viele Wiederholungen zu machen, liegt der Fokus auf der perfekten Ausführung jeder einzelnen Bewegung.",
         "photo": {
           "src": "/images/prinzip-6.jpg",
-          "alt": "",
-          "focus": "50% 60%"
+          "focus": "50% 60%",
+          "alt": ""
         }
       },
       {
@@ -166,8 +164,8 @@
         "text": "Das Verständnis für den eigenen Körper, seine Bewegungen und Haltungen wird durch Pilates geschult. Dieses Bewusstsein hilft, die Übungen sicher und effektiv zu machen und das Körpergefühl auch im Alltag zu verbessern.",
         "photo": {
           "src": "/images/prinzip-7.jpg",
-          "alt": "",
-          "focus": "50% 60%"
+          "focus": "50% 60%",
+          "alt": ""
         }
       }
     ]
