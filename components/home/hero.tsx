@@ -11,7 +11,8 @@ import {
   type MotionValue,
 } from "motion/react";
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
-import type { ResolvedImage } from "@/content/images";
+import type { ResolvedImage } from "@/content/types";
+import { cn } from "@/lib/cn";
 import { useIntroDone } from "@/lib/intro";
 
 const easeExpo = [0.16, 1, 0.3, 1] as const;
@@ -20,7 +21,15 @@ const easeExpo = [0.16, 1, 0.3, 1] as const;
  * "Stärke beginnt in der Mitte": the photo grows out of a circle in the centre
  * while the quote lights up word by word as you scroll.
  */
-export function Hero({ image, quote }: { image: ResolvedImage; quote: string }) {
+type HeroProps = {
+  image: ResolvedImage | null;
+  quote: string;
+  /** Click-to-edit markers for the admin preview */
+  imageField?: string;
+  quoteField?: string;
+};
+
+export function Hero({ image, quote, imageField, quoteField }: HeroProps) {
   const trackRef = useRef<HTMLElement>(null);
   const introDone = useIntroDone();
   const intro = useMotionValue(0);
@@ -38,8 +47,11 @@ export function Hero({ image, quote }: { image: ResolvedImage; quote: string }) 
   const imageScale = useTransform(scrollYProgress, [0, 0.72], [1.28, 1]);
   const shade = useTransform(scrollYProgress, [0, 0.72], [0.32, 0.56]);
 
-  const text = `“${quote}”`;
-  const words = text.split(" ");
+  const trimmed = quote.trim().replace(/^[“"„]+|[”"“]+$/g, "");
+  const text = trimmed ? `“${trimmed}”` : "";
+  const words = text ? text.split(/\s+/) : [];
+  // Longer quotes get a smaller size so they always fit on one screen, also on phones.
+  const size = words.length > 45 ? "small" : words.length > 28 ? "medium" : "large";
   const start = 0.03;
   const step = (0.68 - start) / words.length;
 
@@ -51,7 +63,8 @@ export function Hero({ image, quote }: { image: ResolvedImage; quote: string }) 
       className="hero-track relative h-[250svh] bg-ink text-cream"
     >
       <div className="hero-stage sticky top-0 h-svh overflow-hidden">
-        <motion.div className="hero-circle absolute inset-0" style={{ clipPath }}>
+        <motion.div data-tina-field={imageField} className="hero-circle absolute inset-0 bg-ink-2" style={{ clipPath }}>
+          {image && (
           <motion.div className="absolute inset-0" style={{ scale: imageScale }}>
             <Image
               src={image.src}
@@ -64,11 +77,21 @@ export function Hero({ image, quote }: { image: ResolvedImage; quote: string }) 
               style={image.position ? { objectPosition: image.position } : undefined}
             />
           </motion.div>
+          )}
           <motion.div aria-hidden="true" className="absolute inset-0 bg-ink" style={{ opacity: shade }} />
         </motion.div>
 
         <div className="container-x relative z-10 flex h-full items-center justify-center">
-          <h1 id="hero-title" className="max-w-[21ch] text-center text-display">
+          <h1
+            id="hero-title"
+            data-tina-field={quoteField}
+            className={cn(
+              "text-center text-display",
+              size === "large" && "max-w-[21ch]",
+              size === "medium" && "max-w-[28ch] text-[clamp(1.9rem,1rem+3.2vw,4.6rem)]",
+              size === "small" && "max-w-[38ch] text-[clamp(1.6rem,0.9rem+2.2vw,3.4rem)]",
+            )}
+          >
             <span className="sr-only">{text}</span>
             <span aria-hidden="true">
               {words.map((word, index) => (

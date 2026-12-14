@@ -9,64 +9,58 @@ Fonts (Archivo, Instrument Serif) are bundled at build time – no requests to G
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev        # site: http://localhost:3000 · admin: http://localhost:3000/admin/index.html
 ```
+
+Locally the admin runs in **local mode**: no login, and saving writes straight into `content/data/*.json`.
 
 ## Build & deploy
 
 ```bash
-npm run build      # → static site in out/
+npm run build      # → admin + static site in out/
 ```
 
-Upload the contents of `out/` to any web host (the current WordPress hosting works; no Node server needed).
-`out/.htaccess` (Apache) redirects the old WordPress URLs `/uebersicht/` → `/kurse/` and `/contact/` → `/kontakt/`.
+Deploy on Vercel or Netlify (see *Admin* below). `out/` is plain HTML, so it also runs on any web host,
+but then the admin's "save → site updates" needs a host that rebuilds from GitHub.
 
 ## Where things live
 
 | What | File |
 | --- | --- |
-| Home texts (1:1 from lawai.ch) | `content/home.ts` |
-| Kurse texts | `content/courses.ts` |
-| Kontakt texts & form labels | `content/contact.ts` |
-| Footer, menu, phone, e-mail, page titles | `content/site.ts` |
-| Photos & logos (slots) | `content/images.ts` |
+| Home (all texts, photos, team logos, features, principles) | `content/data/home.json` |
+| Kurse (title, photo, every course) | `content/data/courses.json` |
+| Kontakt (title, photo, form labels & messages) | `content/data/contact.json` |
+| Allgemein (logo, menu, phone, e-mail, Instagram, footer, Google titles, maintenance page) | `content/data/site.json` |
+| Admin fields, labels and help texts | `tina/config.ts` |
 | Colours, type sizes, animations | `app/globals.css` |
 
-## Photos – just drop files in
+All of these are edited in the admin; there is no content hard-coded in the components.
+Photos live in `public/images/` (new uploads land there too).
 
-Put a photo into `public/images/` with one of these names and it **replaces the placeholder automatically**
-(`.jpg`, `.jpeg`, `.webp`, `.avif` or `.png`; ~2400 px long edge, JPG ~80 %). All photos are shown in black & white.
+## Admin for the client (TinaCMS)
 
-| File name | Where |
-| --- | --- |
-| `hero` | Home – circle that grows into the full screen |
-| `ueber-mich` | Home – «Über mich» portrait (4:5) |
-| `events` | Home – events / teams (3:4) |
-| `was-ist-pilates-detail` | Home – small photo next to the intro (3:4) |
-| `was-ist-pilates` | Home – full-width photo |
-| `merkmal-1` … `merkmal-5` | Home – photo that follows the mouse over Kontrolle, Atmung, … |
-| `prinzip-1` … `prinzip-7` | Home – the 7 principle cards |
-| `kurse` | Kurse – full-screen header |
-| `kurs-ue50`, `kurs-reformer`, `kurs-strength`, `kurs-pilates` | Kurse – photo that follows the mouse over each course |
-| `kontakt` | Kontakt – left half |
+The client edits everything at **`https://lawai.ch/admin/`**:
 
-The crop focus of each photo can be tuned with `position` in `content/images.ts`.
+- Pick a page (Home, Kurse, Kontakt, Allgemein): the form opens **next to the live website**.
+  Every change shows up in the preview while typing, and clicking a text or photo in the preview opens its field.
+- Courses, paragraphs, features, principles and team logos can be added, deleted and reordered by dragging;
+  the layout adapts on desktop and mobile.
+- Photos: upload or pick from the media library, choose which part stays visible when cropped, add a description.
+- **Save** commits to this GitHub repo; Vercel / Netlify rebuilds the site (about 1–2 minutes until it is live).
+- «Allgemein → Wartungsseite anzeigen» switches the whole site to the maintenance page.
 
-**Logos:** `public/images/logo.(svg|png)` and `public/images/partner/…` (`white-wolves`, `gc-zuerich`, `tanzeria`,
-`healthart`, `lintharena`, `sihlpark`). Until these files exist, the logos are loaded from the current lawai.ch –
-**copy them into `public/images` before the old WordPress site is switched off.**
+### One-time setup
 
-The placeholder photos are free Unsplash images – replace them (especially the «Über mich» portrait) before going live.
+1. **Tina Cloud:** sign up at [app.tina.io](https://app.tina.io), create a project and connect it to this GitHub repo (branch `main`).
+   Under *Configuration → Site URLs* add `https://lawai.ch` (and `http://localhost:3000`).
+2. **Tokens:** copy the *Client ID* and create a *read-only token* in the project.
+3. **Hosting env vars** (Vercel: Project → Settings → Environment Variables · Netlify: Site configuration → Environment variables):
+   - `NEXT_PUBLIC_TINA_CLIENT_ID` = Client ID
+   - `TINA_TOKEN` = read-only token
+4. **Build settings:** build command `npm run build`, output directory `out`.
+5. **Client login:** in Tina Cloud → *Collaborators*, invite the client's e-mail address (free plan: 2 users).
+   The client then logs in at `lawai.ch/admin` with that e-mail.
 
-## Contact form
-
-A static site has no mail server:
-
-- Set `NEXT_PUBLIC_FORM_ENDPOINT` (e.g. a Formspree or Web3Forms URL) in `.env.local`, rebuild → messages are sent directly.
-- Without it, «Send» opens the visitor's e-mail app with the message filled in (to pilates@lawai.ch).
-
-## Notes
-
-- Texts are kept exactly as on lawai.ch, including small quirks: «Vereine .», «WAS IST PILATES ?», button «Send».
-- The intro (logo + circle) plays once per visit; later page views start directly.
-- All animations respect the system setting «reduce motion».
+### Redirects
+`out/.htaccess` only works on Apache. On Vercel / Netlify, recreate `/uebersicht/` → `/kurse/` and `/contact/` → `/kontakt/`
+in `vercel.json` or `netlify.toml` if the old WordPress URLs should keep working.

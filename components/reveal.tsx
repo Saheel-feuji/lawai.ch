@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, useInView, useScroll, useTransform } from "motion/react";
 import { Fragment, useRef, type ReactNode } from "react";
-import type { ResolvedImage } from "@/content/images";
+import type { ResolvedImage } from "@/content/types";
 import { cn } from "@/lib/cn";
 import { useIntroDone } from "@/lib/intro";
 
@@ -75,7 +75,10 @@ export function FadeUp({ children, className, delay = 0 }: { children: ReactNode
 /* ── Photo that is unveiled from the bottom and drifts while scrolling ─ */
 
 type RevealImageProps = {
-  image: ResolvedImage;
+  /** `null` = no photo chosen yet: an empty dark frame keeps the layout intact. */
+  image: ResolvedImage | null;
+  /** Click-to-edit marker for the admin preview */
+  field?: string;
   sizes: string;
   className?: string;
   /** Vertical drift in percent */
@@ -83,7 +86,7 @@ type RevealImageProps = {
   priority?: boolean;
 };
 
-export function RevealImage({ image, sizes, className, parallax = 9, priority }: RevealImageProps) {
+export function RevealImage({ image, field, sizes, className, parallax = 9, priority }: RevealImageProps) {
   // Observe an unclipped wrapper: a fully clipped element never counts as "in view".
   const ref = useRef<HTMLDivElement>(null);
   // Start unveiling slightly before the photo enters the screen, so it never sits empty.
@@ -92,13 +95,14 @@ export function RevealImage({ image, sizes, className, parallax = 9, priority }:
   const y = useTransform(scrollYProgress, [0, 1], [`-${parallax}%`, `${parallax}%`]);
 
   return (
-    <div ref={ref} className={cn("relative", className)}>
+    <div ref={ref} data-tina-field={field} className={cn("relative", className)}>
       <motion.div
         className="absolute inset-0 overflow-hidden bg-ink-2"
         initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
         animate={inView ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
         transition={{ duration: 1.25, ease: easeQuart }}
       >
+        {image && (
         <motion.div className="absolute inset-x-0 -inset-y-[14%]" style={{ y }}>
           <Image
             src={image.src}
@@ -110,6 +114,7 @@ export function RevealImage({ image, sizes, className, parallax = 9, priority }:
             style={image.position ? { objectPosition: image.position } : undefined}
           />
         </motion.div>
+        )}
       </motion.div>
     </div>
   );

@@ -2,7 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 import { Magnetic } from "@/components/magnetic";
-import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 /*
@@ -14,10 +13,22 @@ const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 type Fields = { name: string; email: string; subject: string; message: string };
+type Messages = { nameMissing: string; emailInvalid: string; mailAppOpened: string; sent: string; failed: string };
+
+type ContactFormProps = {
+  email: string;
+  fields: Fields;
+  messages: Messages;
+  submit: string;
+  /** Click-to-edit markers for the admin preview */
+  fieldsField?: string;
+  submitField?: string;
+  className?: string;
+};
 type Errors = { name?: string; email?: string };
 type Status = { state: "idle" } | { state: "sending" } | { state: "done" | "error"; message: string };
 
-export function ContactForm({ fields, submit, className }: { fields: Fields; submit: string; className?: string }) {
+export function ContactForm({ email, fields, messages, submit, fieldsField, submitField, className }: ContactFormProps) {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>({ state: "idle" });
 
@@ -27,9 +38,9 @@ export function ContactForm({ fields, submit, className }: { fields: Fields; sub
     const data = new FormData(form);
 
     const nextErrors: Errors = {};
-    if (!String(data.get("name") ?? "").trim()) nextErrors.name = "Bitte gib deinen Namen ein.";
+    if (!String(data.get("name") ?? "").trim()) nextErrors.name = messages.nameMissing;
     if (!EMAIL_PATTERN.test(String(data.get("email") ?? "").trim()))
-      nextErrors.email = "Bitte gib eine gültige E-Mail-Adresse ein.";
+      nextErrors.email = messages.emailInvalid;
     setErrors(nextErrors);
 
     const firstInvalid = nextErrors.name ? "name" : nextErrors.email ? "email" : null;
@@ -42,8 +53,8 @@ export function ContactForm({ fields, submit, className }: { fields: Fields; sub
     if (!endpoint) {
       const subject = String(data.get("subject") || "lawai.ch");
       const body = `${data.get("name")}\n${data.get("email")}\n\n${data.get("message") ?? ""}`;
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      setStatus({ state: "done", message: "Dein E-Mail-Programm wurde geöffnet – bitte sende die Nachricht dort ab." });
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setStatus({ state: "done", message: messages.mailAppOpened });
       return;
     }
 
@@ -52,14 +63,19 @@ export function ContactForm({ fields, submit, className }: { fields: Fields; sub
       const response = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       form.reset();
-      setStatus({ state: "done", message: "Vielen Dank! Deine Nachricht wurde gesendet." });
+      setStatus({ state: "done", message: messages.sent });
     } catch {
-      setStatus({ state: "error", message: `Leider hat das nicht geklappt. Bitte schreibe direkt an ${site.email}.` });
+      setStatus({ state: "error", message: `${messages.failed} ${email}`.trim() });
     }
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className={cn("grid gap-x-10 gap-y-8 sm:grid-cols-2", className)}>
+    <form
+      noValidate
+      onSubmit={handleSubmit}
+      data-tina-field={fieldsField}
+      className={cn("grid gap-x-10 gap-y-8 sm:grid-cols-2", className)}
+    >
       <Field name="name" placeholder={fields.name} autoComplete="name" error={errors.name} className="sm:col-span-2" />
       <Field name="email" type="email" placeholder={fields.email} autoComplete="email" error={errors.email} />
       <Field name="subject" placeholder={fields.subject} />
@@ -84,7 +100,12 @@ export function ContactForm({ fields, submit, className }: { fields: Fields; sub
               aria-hidden="true"
               className="absolute inset-0 scale-0 rounded-full bg-cream transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-100"
             />
-            <span className="relative font-wide text-lg tracking-[-0.02em] lg:text-xl">{submit}</span>
+            <span
+              data-tina-field={submitField}
+              className="relative px-3 text-center font-wide text-lg leading-tight tracking-[-0.02em] break-words lg:text-xl"
+            >
+              {submit}
+            </span>
           </button>
         </Magnetic>
       </div>

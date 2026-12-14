@@ -1,13 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Instrument_Serif } from "next/font/google";
-import { Cursor } from "@/components/cursor";
-import { Maintenance } from "@/components/maintenance";
-import { Preloader } from "@/components/preloader";
-import { Providers } from "@/components/providers";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
-import { getBrandLogo, getImage } from "@/content/images";
-import { site } from "@/content/site";
+import { SiteShell } from "@/components/site-shell";
+import { DEFAULT_LOGO, SITE_URL, home, site, siteProps } from "@/content/load";
 import "./globals.css";
 
 // Fonts are bundled at build time and served from lawai.ch itself (no requests to Google).
@@ -26,16 +20,19 @@ const instrument = Instrument_Serif({
   display: "swap",
 });
 
+const description = site.seo?.description || site.footer?.tagline || undefined;
+const shareImage = home.hero?.photo?.src;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: { absolute: site.titles.home },
-  description: site.footer.tagline,
+  metadataBase: new URL(SITE_URL),
+  title: { absolute: site.seo?.homeTitle || "la wai | Pilates" },
+  description,
   openGraph: {
     type: "website",
     locale: "de_CH",
-    title: site.titles.home,
-    description: site.footer.tagline,
-    images: [{ url: getImage("hero").src }],
+    title: site.seo?.homeTitle || "la wai | Pilates",
+    description,
+    images: shareImage ? [{ url: shareImage }] : undefined,
   },
 };
 
@@ -44,8 +41,6 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const logo = getBrandLogo();
-
   return (
     <html
       lang="de-CH"
@@ -53,17 +48,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body>
-        {site.maintenance ? (
-          <Maintenance logo={logo} />
-        ) : (
-          <Providers>
-            <Preloader logo={logo} />
-            <Cursor />
-            <SiteHeader logo={logo} />
-            <main id="main">{children}</main>
-            <SiteFooter />
-          </Providers>
-        )}
+        <SiteShell {...siteProps} fallbackLogo={DEFAULT_LOGO}>
+          {children}
+        </SiteShell>
       </body>
     </html>
   );

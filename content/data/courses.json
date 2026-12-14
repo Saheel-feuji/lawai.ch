@@ -1,0 +1,74 @@
+{
+  "hero": {
+    "title": "Hier findest du eine Übersicht über mein Kursangebot",
+    "photo": {
+      "src": "/images/kurse.jpg",
+      "alt": "",
+      "focus": "50% 60%"
+    }
+  },
+  "buttonText": "Schreibe mir für mehr Infos.",
+  "buttonLink": "mailto:pilates@lawai.ch",
+  "courses": [
+    {
+      "title": "Ü50 Pilates-Lektionen",
+      "schedule": "Jeden Mittwoch immer von 10:00 - 11:00 Uhr in Altendorf",
+      "venue": "",
+      "address": "",
+      "note": "",
+      "partnerName": "Tanzeria",
+      "partnerLogo": "",
+      "partnerUrl": "https://www.tanzeria.ch",
+      "photo": {
+        "src": "/images/kurs-ue50.jpg",
+        "alt": "",
+        "focus": ""
+      }
+    },
+    {
+      "title": "Reformer Pilates",
+      "schedule": "Jeden Dienstag von 17:30 - 18:20 Uhr",
+      "venue": "Health Art",
+      "address": "Fällmissstrasse 12 | 8832 Wilen bei Wollerau",
+      "note": "",
+      "partnerName": "Health Art",
+      "partnerLogo": "",
+      "partnerUrl": "https://www.healthart.ch",
+      "photo": {
+        "src": "/images/kurs-reformer.jpg",
+        "alt": "",
+        "focus": ""
+      }
+    },
+    {
+      "title": "Strength Pilates",
+      "schedule": "Jeden Mittwoch in der Lintharena Näfels. Immer von 18:00 - 19:00 Uhr",
+      "venue": "",
+      "address": "",
+      "note": "",
+      "partnerName": "Lintharena",
+      "partnerLogo": "",
+      "partnerUrl": "https://www.lintharena.ch/groupfitness",
+      "photo": {
+        "src": "/images/kurs-strength.jpg",
+        "alt": "",
+        "focus": ""
+      }
+    },
+    {
+      "title": "Pilates",
+      "schedule": "Montags von 18:30 - 19:30 Uhr im TC Lachen oder im Sihlpark.",
+      "venue": "",
+      "address": "",
+      "note": "Diese Kurse sind nicht regelmässig, gerne kannst du mir schreiben falls du Interesse hast.",
+      "partnerName": "Sihlpark Wellness",
+      "partnerLogo": "",
+      "partnerUrl": "https://www.sihlpark-fitness.ch/reformer-pilates",
+      "photo": {
+        "src": "/images/kurs-pilates.jpg",
+        "alt": "",
+        "focus": ""
+      }
+    }
+  ]
+}

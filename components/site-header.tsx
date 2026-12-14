@@ -5,8 +5,10 @@ import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { site } from "@/content/site";
+import type { SiteData } from "@/content/types";
 import { cn } from "@/lib/cn";
+import { BRAND_NAME } from "@/lib/constants";
+import { editable } from "@/lib/tina";
 import { InstagramIcon } from "./icons";
 import { Magnetic } from "./magnetic";
 
@@ -15,8 +17,13 @@ const easeQuart = [0.76, 0, 0.24, 1] as const;
 // The menu grows out of the menu button as a circle.
 const ORIGIN = "at calc(100% - clamp(48px, 3.6vw + 28px, 92px)) 48px";
 
-export function SiteHeader({ logo }: { logo: string }) {
+export function SiteHeader({ site, logo }: { site: SiteData; logo: string }) {
   const pathname = usePathname();
+  const nav = [
+    { label: site.menu?.home || "Home", href: "/", field: editable(site.menu, "home") },
+    { label: site.menu?.courses || "Kurse", href: "/kurse/", field: editable(site.menu, "courses") },
+    { label: site.menu?.contact || "Kontakt", href: "/kontakt/", field: editable(site.menu, "contact") },
+  ];
   const lenis = useLenis();
   const [open, setOpen] = useState(false);
 
@@ -48,10 +55,11 @@ export function SiteHeader({ logo }: { logo: string }) {
         )}
       >
         <div className="container-x flex h-24 items-center justify-between">
-          <Link href="/" onClick={() => setOpen(false)} aria-label="la wai Pilates – Home" className="block">
+          <Link href="/" onClick={() => setOpen(false)} aria-label={`${BRAND_NAME} – Home`} className="block">
             <motion.img
               src={logo}
-              alt="la wai Pilates"
+              alt={BRAND_NAME}
+              data-tina-field={editable(site, "logo")}
               className="size-12 rounded-full lg:size-14"
               whileHover={{ rotate: -12, scale: 1.06 }}
               transition={{ duration: 0.6, ease: easeExpo }}
@@ -98,7 +106,7 @@ export function SiteHeader({ logo }: { logo: string }) {
           >
             <nav aria-label="Menü" className="container-x flex flex-1 flex-col justify-center">
               <ul>
-                {site.nav.map((item, index) => (
+                {nav.map((item, index) => (
                   <li key={item.href} className="overflow-hidden">
                     <motion.div
                       initial={{ y: "105%" }}
@@ -110,7 +118,8 @@ export function SiteHeader({ logo }: { logo: string }) {
                         href={item.href}
                         onClick={() => setOpen(false)}
                         aria-current={isCurrent(item.href) ? "page" : undefined}
-                        className="group inline-flex items-center gap-[0.12em] text-mega transition-colors duration-500 hover:text-rose aria-[current=page]:text-rose"
+                        data-tina-field={item.field}
+                        className="group inline-flex max-w-full items-center gap-[0.12em] text-mega transition-colors duration-500 hover:text-rose aria-[current=page]:text-rose"
                       >
                         <span className="inline-block transition-transform duration-700 ease-[var(--ease-expo)] group-hover:translate-x-[0.12em]">
                           {item.label}
@@ -129,6 +138,7 @@ export function SiteHeader({ logo }: { logo: string }) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.6, delay: 0.5 }}
             >
+              {site.instagram && (
               <a
                 href={site.instagram}
                 target="_blank"
@@ -138,6 +148,7 @@ export function SiteHeader({ logo }: { logo: string }) {
               >
                 <InstagramIcon className="size-5" />
               </a>
+              )}
             </motion.div>
           </motion.div>
         )}

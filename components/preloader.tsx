@@ -18,6 +18,8 @@ export function Preloader({ logo }: { logo: string }) {
     } catch {
       // Private mode – the intro simply plays again next time.
     }
+    // Inside the admin's live preview the intro would replay on every reload.
+    if (window.self !== window.top) document.documentElement.dataset.intro = "skip";
     const skip =
       document.documentElement.dataset.intro === "skip" ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;

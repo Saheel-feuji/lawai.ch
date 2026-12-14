@@ -1,0 +1,26 @@
+{
+  "photo": {
+    "src": "/images/kontakt.jpg",
+    "alt": "",
+    "focus": "50% 50%"
+  },
+  "titleLines": [
+    "Kontaktiere",
+    "mich"
+  ],
+  "lead": "Ich freue mich auf deine Anfrage",
+  "fields": {
+    "name": "Name",
+    "email": "Email",
+    "subject": "Betreff",
+    "message": "Deine Nachricht"
+  },
+  "submit": "Send",
+  "messages": {
+    "nameMissing": "Bitte gib deinen Namen ein.",
+    "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
+    "mailAppOpened": "Dein E-Mail-Programm wurde geöffnet – bitte sende die Nachricht dort ab.",
+    "sent": "Vielen Dank! Deine Nachricht wurde gesendet.",
+    "failed": "Leider hat das nicht geklappt. Bitte schreibe direkt an"
+  }
+}

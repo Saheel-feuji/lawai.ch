@@ -1,0 +1,30 @@
+{
+  "maintenance": false,
+  "maintenancePage": {
+    "title": "Unsere Webseite wird gerade überarbeitet",
+    "text": "Wir sind bald mit einem neuen Auftritt zurück. Bei Fragen erreichst du mich jederzeit:"
+  },
+  "logo": "/images/logo.png",
+  "photoAlt": "Sabrina, Pilates am Zürichsee",
+  "seo": {
+    "homeTitle": "la wai | Pilates – Mind & Body Balance",
+    "coursesTitle": "Übersicht – la wai | Pilates",
+    "contactTitle": "Contact – la wai | Pilates",
+    "description": "Gruppenkurse und Privatunterricht bei dir/euch zu Hause oder im Büro"
+  },
+  "menu": {
+    "home": "Home",
+    "courses": "Kurse",
+    "contact": "Kontakt"
+  },
+  "phone": "+41 79 255 58 65",
+  "email": "pilates@lawai.ch",
+  "instagram": "https://www.instagram.com/lawai_pilates",
+  "footer": {
+    "tagline": "Gruppenkurse und Privatunterricht bei dir/euch zu Hause oder im Büro",
+    "copyright": "by lawai.ch | Alle Rechte vorbehalten |",
+    "creditPrefix": "Webseite erstellt von",
+    "creditName": "Ivo von Mühlenen",
+    "creditUrl": "https://ivovm.ch/"
+  }
+}
